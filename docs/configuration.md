@@ -73,6 +73,8 @@ import_config('defines.database.connections.primary.db_host');  // get_env('DB_H
 
 ### 3. `App/Config/Authorization.php` - Roller ve İzinler
 
+Uygulama ihtiyaçlarına göre roller, izinler ve kullanıcılara id'leri belirtilerek yetkiler atanması için belirlemeler yapılır. 
+
 Seed ve Gate sistemi tarafından kullanılır:
 
 ```php

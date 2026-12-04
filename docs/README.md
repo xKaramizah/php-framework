@@ -18,7 +18,7 @@ Bu dokümantasyon, Booking SaaS projesinin `backend/` dizini altında bulunan ö
 
 Booking SaaS PHP Framework, **API tabanlı, modüler monolit** mimarisinde bir backend çerçevesidir. Temel özellikleri:
 
-- **PHP 8.2+** gerektirir
+- **PHP 8.5+** gerektirir
 - **PSR-4** autoloading (`App\\` ve `System\\` namespace'leri)
 - **Container tabanlı** dependency injection
 - **JWT tabanlı** stateless authentication (access + refresh token rotation)
@@ -60,8 +60,11 @@ composer install
 # Environment dosyasını kopyala ve düzenle
 cp .env.development .env
 
+# CLI Help
+php cli
+
 # Veritabanı migration'larını çalıştır (CLI üzerinden)
-php cli migrate
+php cli migration run
 
 # Seed verilerini yükle
 php cli seed
@@ -82,8 +85,6 @@ php -S localhost:8000 -t Public
 
 ## 🔗 İlgili Kaynaklar
 
-- [Proje kök AGENTS.md](../../../AGENTS.md) - Genel proje kuralları
-- [Backend AGENTS.md](../AGENTS.md) - Backend geliştirme kuralları
 - [Ürün dokümantasyonu](../../../docs/product/) - MVP kapsamı, workflow'lar
 - [Mimari dokümantasyonu](../../../docs/architecture/) - Sistem mimarisi, API spec
 

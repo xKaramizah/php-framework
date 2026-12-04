@@ -27,14 +27,20 @@ composer install
 
 # 2. Environment
 cp .env.development .env
-# .env dosyasını düzenleyin (DB credentials, vb.)
+> .env dosyasını düzenleyin (DB credentials, vb.)
 
-# 3. Veritabanı
-php cli migrate
+# 3. Konfigürasyon dosyaları
+> Konfigürasyon dosyaları `App/Config/` dizini altında bulunur.
+
+# 4. Veritabanı dosyaları
+> `/App/Migrations/` dizini altında tabloları düzenleyin.
+
+# 5. Veritabanı
+php cli migration run
 php cli seed
 
-# 4. Development sunucu
-php -S localhost:8000 -t Public
+# 6. Development sunucu
+php -S localhost:8000 -t Public | php cli serve
 ```
 
 ## 📁 Proje Yapısı
@@ -61,14 +67,17 @@ backend/
 ## ⚡ Temel Komutlar
 
 ```bash
+# CLI help
+php cli | php cli -h
+
 # Migration çalıştır
-php cli migrate
+php cli migration run
 
 # Seed verilerini yükle
 php cli seed
 
 # Swagger UI
-# Tarayıcıda: http://localhost:8000/api/swagger/
+> Tarayıcıda: http://localhost:8000/api/swagger/
 
 # Logları izle
 tail -f App/Storage/Logs/Log_$(date +%Y-%m-%d).log
